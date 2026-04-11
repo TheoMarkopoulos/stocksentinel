@@ -64,3 +64,6 @@ Thumbs.db
 # === Distribution ===
 *.tar.gz
 *.whl
+.env.example
+CLAUDE.md
+run_health_check.py
