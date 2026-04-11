@@ -2,7 +2,7 @@
 
 **Automated stock signal scanner and portfolio monitor with SMS alerts.**
 
-![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Python](https://img.shields.io/badge/python-3.14-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
 ![Paper Trading](https://img.shields.io/badge/default%20mode-paper%20trading-yellow)
@@ -51,6 +51,27 @@ StockSentinel is a Python-based trading intelligence system that monitors a conf
 │                ──► Daily summary @ 4:15 PM ET                   │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Language** | Python 3.14 | Fully async architecture throughout |
+| **Market data** | [Alpaca API](https://alpaca.markets) | Real-time WebSocket feed + paper/live order execution |
+| **NLP sentiment** | [FinBERT](https://huggingface.co/ProsusAI/finbert) via HuggingFace Transformers | Financial domain sentiment (positive / negative / neutral) |
+| **ML / calibration** | [scikit-learn](https://scikit-learn.org) | Isolation Forest anomaly detection; Platt Scaling probability calibration |
+| **Technical indicators** | [pandas](https://pandas.pydata.org) + [ta](https://technical-analysis-library-in-python.readthedocs.io) | MACD, RSI, Bollinger Bands, Stochastic, OBV, SuperTrend, VWAP |
+| **Database** | [SQLAlchemy](https://www.sqlalchemy.org) + SQLite | Signal log, portfolio log, news log, calibration data |
+| **SMS alerts** | [Twilio](https://www.twilio.com) | Paper and live alert delivery |
+| **News** | [NewsAPI](https://newsapi.org) | 150,000+ news sources; 2-hour rolling article search |
+| **Regulatory filings** | [SEC EDGAR](https://efts.sec.gov) | Free 8-K RSS feed + EFTS full-text search |
+| **Geopolitical** | [GDELT Project](https://www.gdeltproject.org) | Real-time geopolitical event and tone monitoring |
+| **Social sentiment** | [PRAW](https://praw.readthedocs.io) | Reddit post/comment buzz scoring (r/wallstreetbets etc.) |
+| **Async core** | asyncio | Event-driven pub/sub `EventBus`; non-blocking I/O throughout |
+| **Backtesting** | [Backtrader](https://www.backtrader.com) | Historical signal replay; equity curve, Sharpe, drawdown |
+| **Testing** | [pytest](https://pytest.org) + pytest-asyncio | 291 tests (unit + integration) |
 
 ---
 
